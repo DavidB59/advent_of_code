@@ -41,7 +41,8 @@ defmodule Utils do
 
   def plot(map) do
     list =
-      Enum.reject(map, fn {_k, v} -> v == "." end)
+      map
+      |> Enum.reject(fn {_k, v} -> v == "." end)
       |> Enum.map(&elem(&1, 0))
       |> Enum.map(fn {x, y} -> {x, -y} end)
 
@@ -72,7 +73,8 @@ defmodule Utils do
       |> round
 
     {l1, l2} =
-      Enum.sort(list)
+      list
+      |> Enum.sort()
       |> Enum.split(midpoint)
 
     case length(l2) > length(l1) do
