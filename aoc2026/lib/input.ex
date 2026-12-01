@@ -81,5 +81,5 @@ defmodule AdventOfCode.Input do
     do: [{~c"cookie", String.to_charlist("session=" <> cookie())}]
 
   defp cookie,
-    do: Application.get_env(:aoc2025, :cookie)
+    do: Application.get_env(:aoc2026, :cookie)
 end

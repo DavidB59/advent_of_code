@@ -19,7 +19,6 @@ defmodule Day1 do
   def parse do
     "day1"
     |> Parser.read_file()
-    |> Enum.reject(&(&1 == ""))
     |> Enum.map(&String.to_integer/1)
   end
 end

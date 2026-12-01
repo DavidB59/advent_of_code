@@ -10,7 +10,7 @@ defmodule Parser do
     path = __DIR__ <> "/input/#{day}"
 
     case File.read(path) do
-      {:ok, file} -> file |> String.split("\n")
+      {:ok, file} -> file |> String.trim() |> String.split("\n")
       error -> error
     end
   end
@@ -21,14 +21,3 @@ defmodule Parser do
     File.read!(path)
   end
 end
-
-# defmodule Parser do
-#   def read_file(day) do
-#     path = __DIR__ <> "/input/#{day}"
-
-#     case File.read(path) do
-#       {:ok, file} -> file |> String.split("\n")
-#       error -> error
-#     end
-#   end
-# end
