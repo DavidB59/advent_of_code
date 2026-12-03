@@ -31,6 +31,7 @@ defmodule Day2 do
     ["o", "y", "g", "b", "v", "r"]
   end
 
+  # reverse list of the pattern above
   def priority_list do
     ["r", "v", "b", "g", "y", "o"]
   end
@@ -39,7 +40,7 @@ defmodule Day2 do
   # the further is always the same letter = move of 6
   # when there is no more of the same letter then
   # it's the one right before in the initial pattern since it's a move a 5
-  def reorder_program(program) ado
+  def reorder_program(program) do
     Enum.sort_by(program, fn a -> Enum.find_index(Day2.priority_list(), &(&1 == a)) end)
   end
 end
