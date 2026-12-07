@@ -17,8 +17,7 @@ defmodule Day4 do
 
   def step_one(string) do
     graphemes = String.graphemes(string)
-    letters = graphemes |> Enum.reject(&(&1 == "?")) |> Enum.uniq()
-    nb_letter = Enum.count(letters)
+    nb_letter = graphemes |> Enum.reject(&(&1 == "?")) |> Enum.uniq() |> Enum.count()
     find_minimum(graphemes, nb_letter)
   end
 
@@ -28,22 +27,19 @@ defmodule Day4 do
     list = Enum.chunk_every(graphemes, count)
 
     valid? =
-      list
-      |> Enum.reduce(fn
+      Enum.reduce(list, fn
         _, false ->
           false
 
-        value, acc ->
-          list =
-            Enum.zip(value, acc)
-            |> Enum.map(fn
-              {a, "?"} -> a
-              {"?", b} -> b
-              {a, a} -> a
-              _ -> false
-            end)
-
-          if Enum.all?(list), do: list, else: false
+        value, pattern ->
+          value
+          |> Enum.zip(pattern)
+          |> Enum.reduce_while([], fn
+            {a, "?"}, pattern -> {:cont, pattern ++ [a]}
+            {"?", b}, pattern -> {:cont, pattern ++ [b]}
+            {a, a}, pattern -> {:cont, pattern ++ [a]}
+            _, _ -> {:halt, false}
+          end)
       end)
 
     if valid? do
